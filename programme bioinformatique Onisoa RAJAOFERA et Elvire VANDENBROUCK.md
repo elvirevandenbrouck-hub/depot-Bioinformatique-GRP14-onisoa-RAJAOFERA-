@@ -35,10 +35,10 @@ def read_csv_lines(file_path, skip_header=False):
                 rows.append([col.strip() for col in clean_line.split(";")])
     return rows
 
-# Creates the “input,” “output,” and ‘images’ folders, then copies the data file to the “input” folder
+# Creates the “input,” “output,” and “images” folders, then copies the data file to the “input” folder
 def setup_folders(source_file):
     
-    name = source_file.stem  # "data_real"  "data_real.csv"
+    name = source_file.stem  # Retrieve the file name without its extension
     out_file = output_file / name
     img_file = images_file / name
     # Still working if the files already exist 
@@ -125,7 +125,7 @@ def graph_colon_evolution(abx_stats, plb_stats, img_file, filename):
     plt.show()
 
 
- # Trace a comparative graf between the placebo and the antibiotic with individual data points
+ # Trace a comparative graph between the placebo and the antibiotic with individual data points
 def graph_site_boxplot(plb_values, abx_values, title, img_file, filename):
    
     fig, ax = plt.subplots(figsize=(7, 5))
